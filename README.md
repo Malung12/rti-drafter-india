@@ -33,7 +33,7 @@ Everything runs **100% locally in your browser** — no backend, no analytics, n
 Clone the repository and open `index.html` in any modern browser:
 
 ```bash
-git clone https://github.com/<your-username>/rti-drafter-india.git
+git clone https://github.com/Malung12/rti-drafter-india.git
 cd rti-drafter-india
 ```
 
