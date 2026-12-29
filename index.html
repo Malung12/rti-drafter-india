@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RTI Drafter India — Right to Information Application Generator</title>
+  <meta
+    name="description"
+    content="Privacy-first, offline-ready RTI application and appeal drafter for India under the Right to Information Act, 2005."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">RTI</div>
+        <div>
+          <h1>RTI Drafter India</h1>
+          <p class="subtitle">Right to Information Act, 2005 · Privacy-first, runs 100% in your browser</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" id="btnToggleGuide">Guide &amp; Timeline</button>
+        <button type="button" class="btn btn-ghost" id="btnReset">Clear Draft</button>
+        <button type="button" class="btn btn-primary" id="btnPrintTop">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Column: Editor & Controls -->
+    <section class="editor-panel no-print" aria-label="RTI Draft Editor">
+      <!-- Application Type & Template -->
+      <div class="card">
+        <div class="card-head">
+          <h2>1. Application Type &amp; Template</h2>
+          <span class="badge" id="autosaveBadge">Saved locally</span>
+        </div>
+
+        <div class="segmented-control" role="tablist" aria-label="Application type">
+          <button type="button" class="seg-btn active" data-type="application" role="tab" aria-selected="true">
+            RTI Application<br /><small>Sec. 6(1)</small>
+          </button>
+          <button type="button" class="seg-btn" data-type="life-liberty" role="tab" aria-selected="false">
+            Life &amp; Liberty<br /><small>Sec. 7(1) · 48h</small>
+          </button>
+          <button type="button" class="seg-btn" data-type="first-appeal" role="tab" aria-selected="false">
+            First Appeal<br /><small>Sec. 19(1)</small>
+          </button>
+        </div>
+
+        <div class="field-row">
+          <label for="templateSelect">Start from a curated template</label>
+          <select id="templateSelect"></select>
+        </div>
+
+        <div class="field-grid two-col">
+          <div class="field-row">
+            <label for="jurisdiction">Government Level</label>
+            <select id="jurisdiction">
+              <option value="central">Central Government (₹10 · RTI Rules 2012)</option>
+              <option value="state">State Government / UT (Check state rules)</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="applicationDate">Date of Application</label>
+            <input type="date" id="applicationDate" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Applicant Details -->
+      <div class="card">
+        <div class="card-head">
+          <h2>2. Applicant Details</h2>
+        </div>
+
+        <div class="field-grid two-col">
+          <div class="field-row">
+            <label for="applicantName">Full Name <span class="req">*</span></label>
+            <input type="text" id="applicantName" placeholder="e.g., Asha Deshmukh" />
+          </div>
+          <div class="field-row">
+            <label for="applicantPhone">Mobile Number (optional)</label>
+            <input type="tel" id="applicantPhone" placeholder="e.g., +91 98XXXXXXXX" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label for="applicantAddress">Postal Address (with PIN Code) <span class="req">*</span></label>
+          <textarea id="applicantAddress" rows="3" placeholder="Flat/House No., Street, Locality, City, State - PIN"></textarea>
+        </div>
+
+        <div class="field-grid two-col">
+          <div class="field-row">
+            <label for="applicantEmail">Email ID (optional)</label>
+            <input type="email" id="applicantEmail" placeholder="name@example.com" />
+          </div>
+          <div class="field-row">
+            <label for="citizenshipNote">Citizenship Declaration</label>
+            <select id="citizenshipNote">
+              <option value="yes">Include "I am a citizen of India" (Sec. 3)</option>
+              <option value="no">Omit declaration</option>
+            </select>
+          </div>
+        </div>
+        <p class="helper-text">
+          Under Section 6(2), you do not need to give any reason for seeking information or personal details beyond contact information.
+        </p>
+      </div>
+
+      <!-- Public Authority / PIO or FAA -->
+      <div class="card">
+        <div class="card-head">
+          <h2 id="recipientHeading">3. Public Information Officer (PIO)</h2>
+        </div>
+
+        <div class="field-grid two-col">
+          <div class="field-row">
+            <label for="pioDesignation">Designation</label>
+            <input type="text" id="pioDesignation" placeholder="Central / State Public Information Officer" />
+          </div>
+          <div class="field-row">
+            <label for="departmentName">Department / Public Authority <span class="req">*</span></label>
+            <input type="text" id="departmentName" placeholder="e.g., Municipal Corporation / Regional Passport Office" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label for="pioAddress">Office Postal Address <span class="req">*</span></label>
+          <textarea id="pioAddress" rows="3" placeholder="Office building, Street, City, State - PIN"></textarea>
+        </div>
+
+        <!-- Appeal-only details -->
+        <div id="appealFields" class="hidden">
+          <div class="divider"></div>
+          <p class="subhead">Original RTI Reference (for First Appeal)</p>
+          <div class="field-grid two-col">
+            <div class="field-row">
+              <label for="origRtiDate">Original RTI Date</label>
+              <input type="date" id="origRtiDate" />
+            </div>
+            <div class="field-row">
+              <label for="origDispatchNo">Registration / Speed Post No.</label>
+              <input type="text" id="origDispatchNo" placeholder="e.g., ED123456789IN" />
+            </div>
+          </div>
+          <div class="field-grid two-col">
+            <div class="field-row">
+              <label for="origPioName">Original PIO Name / Office</label>
+              <input type="text" id="origPioName" placeholder="PIO, Public Works Department" />
+            </div>
+            <div class="field-row">
+              <label for="replyDate">Reply Received Date (if any)</label>
+              <input type="date" id="replyDate" />
+            </div>
+          </div>
+          <div class="field-row">
+            <label for="appealGround">Ground for Appeal</label>
+            <select id="appealGround">
+              <option value="no-reply">No information received within 30 days (Deemed Refusal)</option>
+              <option value="incomplete">Incomplete, misleading, or evasive information provided</option>
+              <option value="wrong-exemption">Incorrectly rejected under Section 8/9 exemptions</option>
+              <option value="excess-fee">Unreasonable or excessive additional fee demanded</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Life & Liberty only -->
+        <div id="lifeLibertyFields" class="hidden">
+          <div class="divider"></div>
+          <div class="field-row">
+            <label for="urgencyReason">Why this concerns Life or Liberty (48-hour proviso)</label>
+            <textarea id="urgencyReason" rows="2" placeholder="Briefly state the immediate risk to life or liberty requiring a 48-hour response under the proviso to Section 7(1)."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Information Requested -->
+      <div class="card">
+        <div class="card-head">
+          <h2>4. Information Requested</h2>
+          <span class="word-counter" id="wordCounter">0 / 500 words</span>
+        </div>
+
+        <div class="field-row">
+          <label for="subjectLine">Subject Line</label>
+          <input type="text" id="subjectLine" placeholder="Request for information under the Right to Information Act, 2005" />
+        </div>
+
+        <div class="field-row">
+          <label for="contextNote">Brief Context / Reference (optional)</label>
+          <textarea id="contextNote" rows="2" placeholder="e.g., Pertaining to Ward 14 road resurfacing work executed between April 2025 and March 2026."></textarea>
+        </div>
+
+        <div class="questions-list" id="questionsList" aria-live="polite"></div>
+
+        <div class="question-actions">
+          <button type="button" class="btn btn-secondary" id="btnAddQuestion">+ Add Question</button>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="includeInspection" />
+            Also request inspection of records (Sec. 2(j)(i))
+          </label>
+        </div>
+
+        <div id="linterBox" class="linter-box" aria-live="polite"></div>
+      </div>
+
+      <!-- Fee & Delivery -->
+      <div class="card" id="feeCard">
+        <div class="card-head">
+          <h2>5. Application Fee &amp; Mode</h2>
+        </div>
+
+        <label class="checkbox-inline bpl-toggle">
+          <input type="checkbox" id="isBpl" />
+          <strong>I belong to the Below Poverty Line (BPL) category</strong> — fee exempted under proviso to Sec. 7(5)
+        </label>
+
+        <div id="feeDetails" class="field-grid two-col">
+          <div class="field-row">
+            <label for="feeAmount">Fee Amount (₹)</label>
+            <input type="number" id="feeAmount" min="0" value="10" />
+          </div>
+          <div class="field-row">
+            <label for="feeMode">Payment Mode</label>
+            <select id="feeMode">
+              <option value="IPO">Indian Postal Order (IPO)</option>
+              <option value="DD">Demand Draft (DD)</option>
+              <option value="Bankers Cheque">Banker's Cheque</option>
+              <option value="Court Fee Stamp">Court Fee Stamp (some states)</option>
+              <option value="Treasury Challan">Treasury Challan</option>
+              <option value="Online Portal">Online RTI Portal (rtionline.gov.in)</option>
+              <option value="Cash Receipt">Cash (against receipt)</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="feeInstrumentNo">IPO / DD / Receipt Number (optional)</label>
+            <input type="text" id="feeInstrumentNo" placeholder="e.g., 45F 123456" />
+          </div>
+          <div class="field-row">
+            <label for="feePayableTo">Payable To (optional)</label>
+            <input type="text" id="feePayableTo" placeholder="e.g., Accounts Officer" />
+          </div>
+        </div>
+
+        <div id="bplDetails" class="field-row hidden">
+          <label for="bplCardNo">BPL Card / Certificate Number</label>
+          <input type="text" id="bplCardNo" placeholder="e.g., BPL/2024/XXXX (attach self-attested copy)" />
+        </div>
+
+        <div class="field-row">
+          <label for="deliveryMode">Preferred Form of Information</label>
+          <select id="deliveryMode">
+            <option value="Certified photocopies sent by Speed Post / Registered Post">Certified photocopies by post</option>
+            <option value="Digital copy via email (PDF / scanned records)">Digital copy via email</option>
+            <option value="Certified copies and/or inspection of original records">Certified copies &amp; inspection of records</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <label for="enclosures">Additional Enclosures (comma-separated, optional)</label>
+          <input type="text" id="enclosures" placeholder="e.g., Copy of grievance receipt, Road photographs" />
+        </div>
+      </div>
+
+      <!-- Guide & Timeline Drawer/Card -->
+      <div class="card hidden" id="guideCard">
+        <div class="card-head">
+          <h2>Quick Filing Checklist &amp; Deadline Calculator</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCloseGuide">Close</button>
+        </div>
+
+        <div class="timeline-calc">
+          <div class="field-row">
+            <label for="calcStartDate">Date PIO received your RTI (or Speed Post delivery date)</label>
+            <input type="date" id="calcStartDate" />
+          </div>
+          <div class="timeline-results" id="timelineResults"></div>
+        </div>
+
+        <div class="checklist">
+          <h3>Before You Send</h3>
+          <ul>
+            <li>Sign the printed letter at the bottom (and keep a signed photocopy for your records).</li>
+            <li>For postal filing, send via <strong>Speed Post</strong> or <strong>Registered Post (AD)</strong> — never ordinary post.</li>
+            <li>If using an IPO, leave the "Payable to" / "Post Office" blank only if unsure, or check the specific department's instructions (commonly "Accounts Officer").</li>
+            <li>For Central Govt ministries/departments, you can also paste this draft directly on <code>rtionline.gov.in</code>.</li>
+            <li>No fee is required for a First Appeal under Central RTI Rules, 2012 (check your state's rules if filing a State appeal).</li>
+            <li>If no reply arrives within 30 days (48 hrs for Life &amp; Liberty), file a First Appeal within the next 30 days — you are entitled to receive the information <strong>free of charge</strong> under Sec. 7(6).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Printable A4 Preview -->
+    <section class="preview-panel" aria-label="Live RTI Letter Preview">
+      <div class="preview-toolbar no-print">
+        <span class="preview-label">Live A4 Print Preview</span>
+        <div class="toolbar-btns">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnCopyText">Copy Text</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadTxt">Download .txt</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnDownloadMd">Download .md</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnPrint">Print / PDF</button>
+        </div>
+      </div>
+
+      <article class="paper" id="letterPreview" tabindex="0" aria-live="polite"></article>
+
+      <p class="disclaimer no-print">
+        Note: This tool generates draft letters for informational purposes and does not constitute legal advice. Verify state-specific RTI rules, fee amounts, and payee details before filing.
+      </p>
+    </section>
+  </main>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

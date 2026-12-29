@@ -1,0 +1,30 @@
+{
+  "type": "application",
+  "date": "2026-12-29",
+  "indian_citizen": true,
+  "applicant_name": "Asha Deshmukh",
+  "applicant_address": "14, Shanti Nagar, Near Nehru Park, Pune, Maharashtra - 411004",
+  "applicant_phone": "+91 98XXXXXXXX",
+  "applicant_email": "asha.deshmukh@example.com",
+  "recipient_designation": "Public Information Officer (PIO)",
+  "department": "Road Department, Pune Municipal Corporation",
+  "recipient_address": "PMC Main Building, Shivajinagar, Pune, Maharashtra - 411005",
+  "subject": "Information regarding road resurfacing work on Prabhat Road, Ward 14",
+  "context": "Pertaining to road laying and pothole repair works carried out between April 2025 and March 2026.",
+  "questions": [
+    "Provide a certified copy of the work order, sanctioned estimate, and bill of quantities (BOQ) for the above road work.",
+    "Provide the name of the contractor awarded the work, contract value, stipulated completion date, and actual completion date.",
+    "Provide the defect liability / maintenance period stipulated in the contract agreement.",
+    "Provide certified copies of quality inspection / lab test reports and measurement book (MB) entries certifying the completed work."
+  ],
+  "include_inspection": false,
+  "is_bpl": false,
+  "fee_amount": 10,
+  "fee_mode": "IPO",
+  "fee_instrument_no": "",
+  "fee_payable_to": "Accounts Officer",
+  "delivery_mode": "Certified photocopies sent by Speed Post / Registered Post",
+  "enclosures": [
+    "Indian Postal Order (IPO) of Rs. 10/- towards RTI application fee"
+  ]
+}
